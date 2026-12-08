@@ -8,7 +8,8 @@ $ErrorActionPreference = "Continue"
 Get-Content -Raw .\install.ps1 | Invoke-Expression
 if (-not (Test-Path "$env:OMG_INSTALL_DIR\bin\omg.exe")) { throw "install.ps1 installed nothing from a Cyrillic temp folder" }
 if ($ErrorActionPreference -ne "Continue" -or (Get-Command Fail -ErrorAction SilentlyContinue)) { throw "install.ps1 left its settings or functions in the session" }
-$out = powershell -NoProfile -Command '$env:OMG_DOWNLOAD_URL = "C:\nowhere"; try { Get-Content -Raw .\install.ps1 | Invoke-Expression } catch { "failed: $_" }; "still open"'
-if (($out -join "`n") -notmatch "still open") { throw "a failed install closed the PowerShell it ran in: $out" }
+# Single quotes inside: Windows PowerShell drops the double quotes in an argument to a program it starts.
+$out = powershell -NoProfile -Command '$env:OMG_DOWNLOAD_URL = ''C:\nowhere''; try { Get-Content -Raw .\install.ps1 | Invoke-Expression } catch { ''failed: '' + $_ }; ''still open'''
+if (($out -join "`n") -notmatch "(?s)failed: .*still open") { throw "a failed install closed the PowerShell it ran in: $out" }
 & ([scriptblock]::Create((Get-Content -Raw .\install.ps1))) -Uninstall
 if (Test-Path $env:OMG_INSTALL_DIR) { throw "install.ps1 -Uninstall left $env:OMG_INSTALL_DIR" }
