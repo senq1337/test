@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
   push:
     paths: ['kits/dyad/**', '.github/workflows/dyad-e2e.yml']
+permissions:
+  contents: write
 jobs:
   e2e:
     strategy:
@@ -65,3 +67,19 @@ jobs:
           path: |
             out
             dyad/test-results
+      - name: Publish results to a git branch (artifacts are not readable from the analysis side)
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SRC: "out dyad/test-results"
+          BRANCH: r/dyad-e2e-${{ matrix.variant }}-${{ github.run_id }}
+        run: |
+          set -e
+          W=$(pwd)
+          rm -rf /tmp/pub && mkdir -p /tmp/pub && cd /tmp/pub
+          git init -q && git checkout -q -b "$BRANCH"
+          for s in $SRC; do case "$s" in /*) p="$s";; *) p="$W/$s";; esac; if [ -e "$p" ]; then cp -r "$p" .; fi; done
+          git add -A
+          git -c user.name=repro-ci -c user.email=repro-ci@users.noreply.github.com commit -qm "results $BRANCH" || exit 0
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
