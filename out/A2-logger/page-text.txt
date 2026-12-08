@@ -1,0 +1,65 @@
+BO
+bright-okapi-kick
+BO
+bright-okapi-kick
+New Chat
+CPU
+RAM
+Toggle Menu
+Apps
+Settings
+Library
+Templates
+Plugins
+Help
+New Chat
+Version 1
+
+hi
+
+file1.txt
+file1.txt
+Edit
+
+More EOM
+
+test-model
+less than a minute ago
+Undo
+Retry
+
+Get notified about chat events.
+
+Enable
+
+
+
+
+Ask Dyad to build...
+Build
+test-model
+Pro
+Preview
+Code
+Publish
+Configure
+Preparing preview
+·
+.../dyad-apps/bright-okapi-kick | Progress: resolved 376, reused 83, downloaded 1, added 0
+19:34:31
+INFO
+Connecting to app...
+19:34:32
+INFO
+.../dyad-apps/bright-okapi-kick          | Progress: resolved 1, reused 0, downloaded 0, added 0
+
+19:34:32
+INFO
+.../dyad-apps/bright-okapi-kick          | +376 ++++++++++++++++++++++++++++++++
+
+19:34:33
+INFO
+.../dyad-apps/bright-okapi-kick          | Progress: resolved 376, reused 83, downloaded 1, added 0
+
+System Messages
+.../dyad-apps/bright-okapi-kick | Progress: resolved 376, reused 83, downloaded 1, added 0

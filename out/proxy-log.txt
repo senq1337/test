@@ -1,0 +1,25 @@
+19:33:19 proxy logger listening on 127.0.0.1:8899. Keep this window open.
+19:34:22 CONNECT cdn.jsdelivr.net:443
+19:34:22 CONNECT us-assets.i.posthog.com:443
+19:34:22 CONNECT us-assets.i.posthog.com:443
+19:34:22 CONNECT us.i.posthog.com:443
+19:34:44 CONNECT api.dyad.sh:443
+19:34:54 CONNECT 10.1.0.111:3600
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
+19:34:56 CONNECT registry.npmjs.org:443
