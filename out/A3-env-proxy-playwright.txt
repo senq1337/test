@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] e2e-tests\proxy_repro.spec.ts:15:5 › proxy repro scenario
+[1A[2Ke2e-tests\proxy_repro.spec.ts:15:5 › proxy repro scenario
+electronApp launched!
+
+[1A[2KWindow opened: index.html
+
+[1A[2K🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[1A[2KRunning in mode: production
+
+[1A[2KRunning app (will start if not already running) 1
+
+[1A[2K[cleanup:start] Killing dyad.exe
+
+
+
+[1A[2Ktaskkill: 61.365ms
+
+[1A[2K[cleanup:end] Killed dyad.exe
+
+[1A[2KElectron app closed listener:
+
+[1A[2K  1 passed (17.8s)
+[1A[2K
