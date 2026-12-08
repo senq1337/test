@@ -1,0 +1,63 @@
+PS
+patient-shiba-roam
+PS
+patient-shiba-roam
+New Chat
+CPU
+RAM
+Toggle Menu
+Apps
+Settings
+Library
+Templates
+Plugins
+Help
+New Chat
+Version 1
+
+hi
+
+less than a minute ago
+Undo
+Retry
+
+Get notified about chat events.
+
+Enable
+
+Error: Error: net::ERR_PROXY_CONNECTION_FAILED
+
+Read docs
+Keep going
+
+
+
+
+Ask Dyad to build...
+Build
+test-model
+Pro
+Preview
+Code
+Publish
+Configure
+Preparing preview
+·
+.../dyad-apps/patient-shiba-roam | Progress: resolved 376, reused 80, downloaded 9, added 0
+18:16:22
+INFO
+Connecting to app...
+18:16:22
+INFO
+.../dyad-apps/patient-shiba-roam         | Progress: resolved 1, reused 0, downloaded 0, added 0
+
+18:16:22
+INFO
+.../dyad-apps/patient-shiba-roam         | +376 ++++++++++++++++++++++++++++++++
+
+18:16:24
+INFO
+.../dyad-apps/patient-shiba-roam         | Progress: resolved 376, reused 80, downloaded 9, added 0
+
+System Messages
+.../dyad-apps/patient-shiba-roam | Progress: resolved 376, reused 80, downloaded 9, added 0

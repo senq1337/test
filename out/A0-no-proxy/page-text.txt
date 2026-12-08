@@ -1,0 +1,73 @@
+BD
+brave-dragon-kick
+BD
+brave-dragon-kick
+New Chat
+CPU
+RAM
+Toggle Menu
+Apps
+Settings
+Library
+Templates
+Plugins
+Help
+New Chat
+Version 1
+
+hi
+
+file1.txt
+file1.txt
+Edit
+
+More EOM
+
+test-model
+less than a minute ago
+Undo
+Retry
+
+Get notified about chat events.
+
+Enable
+
+
+
+
+Ask Dyad to build...
+Build
+test-model
+Pro
+Preview
+Code
+Publish
+Configure
+Preparing preview
+·
+.../dyad-apps/brave-dragon-kick | Progress: resolved 376, reused 0, downloaded 78, added 20
+18:16:03
+INFO
+Connecting to app...
+18:16:03
+INFO
+.../dyad-apps/brave-dragon-kick          | Progress: resolved 1, reused 0, downloaded 0, added 0
+
+18:16:04
+INFO
+.../dyad-apps/brave-dragon-kick          | +376 ++++++++++++++++++++++++++++++++
+
+18:16:05
+INFO
+.../dyad-apps/brave-dragon-kick          | Progress: resolved 376, reused 0, downloaded 29, added 4
+
+18:16:05
+INFO
+.../dyad-apps/brave-dragon-kick          | Progress: resolved 376, reused 0, downloaded 39, added 4
+
+18:16:06
+INFO
+.../dyad-apps/brave-dragon-kick          | Progress: resolved 376, reused 0, downloaded 78, added 20
+
+System Messages
+.../dyad-apps/brave-dragon-kick | Progress: resolved 376, reused 0, downloaded 78, added 20

@@ -1,0 +1,668 @@
+[2026-12-08 18:16:13.038] [info]  ===== Dyad started | pid 7176 | 1.25.0 | win32 x64 | electron 40.0.0 | node 24.11.1 =====
+[2026-12-08 18:16:13.077] [info]  (process_manager) Starting app garbage collection (interval: 60s, idle timeout: 10 minutes)
+[2026-12-08 18:16:13.078] [debug] (chat_handlers) Registered chat IPC handlers
+[2026-12-08 18:16:13.079] [debug] (vercel_handlers) Registered Vercel IPC handlers
+[2026-12-08 18:16:13.080] [debug] (cloudflare_handlers) Registered Cloudflare IPC handlers
+[2026-12-08 18:16:13.081] [debug] Registered debug IPC handlers
+[2026-12-08 18:16:13.082] [debug] (window-handlers) Registering window control handlers
+[2026-12-08 18:16:13.082] [debug] (upload_handlers) Registered upload IPC handlers
+[2026-12-08 18:16:13.085] [debug] (release_note_handlers) Registered release note IPC handlers
+[2026-12-08 18:16:13.085] [debug] (import-handlers) Registered import IPC handlers
+[2026-12-08 18:16:13.087] [debug] (mcp_handlers) Registered MCP IPC handlers
+[2026-12-08 18:16:13.088] [debug] (terminal_handlers) Registered terminal IPC handlers
+[2026-12-08 18:16:13.088] [debug] (tests_handlers) Registered tests IPC handlers
+[2026-12-08 18:16:13.089] [debug] (recording_handlers) Registered recording IPC handlers
+[2026-12-08 18:16:13.089] [debug] (coolify_handlers) Registered Coolify IPC handlers
+[2026-12-08 18:16:13.116] [info]  (backup_manager) Initializing backup system...
+[2026-12-08 18:16:13.116] [info]  (backup_manager) Backup system paths - UserData: C:\Users\RUNNER~1\AppData\Local\Temp\dyad-e2e-tests-worker-0-1796753771903, Backups: C:\Users\RUNNER~1\AppData\Local\Temp\dyad-e2e-tests-worker-0-1796753771903\backups
+[2026-12-08 18:16:13.119] [debug] (backup_manager) No previous version file found
+[2026-12-08 18:16:13.120] [info]  (backup_manager) No previous version found, skipping backup
+[2026-12-08 18:16:13.120] [info]  (db) Initializing database at: C:\Users\RUNNER~1\AppData\Local\Temp\dyad-e2e-tests-worker-0-1796753771903\sqlite.db
+[2026-12-08 18:16:13.143] [info]  (db) Running migrations from: D:\a\test\test\dyad\out\dyad-win32-x64\resources\app.asar\drizzle
+[2026-12-08 18:16:13.171] [info]  (ai_messages_cleanup) Cleaned up old ai_messages_json entries
+[2026-12-08 18:16:13.171] [info]  (media_cleanup) Cleaned up 0 old media files
+[2026-12-08 18:16:13.194] [info]  Startup executable paths {
+  pid: 7176,
+  node: 'C:\\hostedtoolcache\\windows\\node\\24.13.1\\x64\\node.exe',
+  npm: 'C:\\hostedtoolcache\\windows\\node\\24.13.1\\x64\\npm',
+  pnpm: 'C:\\Users\\runneradmin\\setup-pnpm\\node_modules\\.bin\\pnpm',
+  managedPnpmBinDir: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dyad-e2e-tests-worker-0-1796753771903\\managed-tools\\pnpm\\node_modules\\.bin',
+  managedPnpmInstallDir: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dyad-e2e-tests-worker-0-1796753771903\\managed-tools\\pnpm'
+}
+[2026-12-08 18:16:13.397] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:13.401] [info]  (main) Crash dumps directory: C:\Users\RUNNER~1\AppData\Local\Temp\dyad-e2e-tests-worker-0-1796753771903\Crashpad
+[2026-12-08 18:16:13.403] [info]  (performance-monitor) Starting performance monitoring
+[2026-12-08 18:16:13.405] [debug] (performance-monitor) Performance: Memory=415MB, All Processes=511MB, CPU=initializing, System Memory=25.55%, System CPU=initializing
+[2026-12-08 18:16:13.457] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:13.486] [info]  (app_lifecycle) window:created {
+  sequence: 1,
+  elapsedMs: 393,
+  isAppQuitting: false,
+  hasCreatedInitialWindow: false,
+  mainWindowId: 1,
+  productWindowCount: 1,
+  windows: [
+    {
+      id: 1,
+      destroyed: false,
+      visible: true,
+      focused: true,
+      webContentsDestroyed: false
+    }
+  ],
+  windowId: 1,
+  windowSessionId: '00000000-0000-4000-8000-000000000001'
+}
+[2026-12-08 18:16:13.494] [info]  (main) Auto-update enabled= true
+[2026-12-08 18:16:13.569] [info]  (main) Auto-update release channel= stable
+[2026-12-08 18:16:13.571] [info]  (main) feedURL https://api.dyad.sh/v1/update/stable/dyad-sh/dyad/win32-x64/1.25.0
+[2026-12-08 18:16:13.571] [info]  (main) requestHeaders { 'User-Agent': 'update-electron-app/3.1.2 (win32: x64)' }
+[2026-12-08 18:16:13.572] [error] (main) Auto-updater error: Error: Can not find Squirrel
+    at AutoUpdater.checkForUpdates (node:electron/js2c/browser_init:2:3718)
+    at QLe (D:\a\test\test\dyad\out\dyad-win32-x64\resources\app.asar\.vite\build\main-CcjzzMWU.js:7565:9450)
+    at oec (D:\a\test\test\dyad\out\dyad-win32-x64\resources\app.asar\.vite\build\main-CcjzzMWU.js:7565:7921)
+    at Ttn (D:\a\test\test\dyad\out\dyad-win32-x64\resources\app.asar\.vite\build\main-CcjzzMWU.js:7565:46513)
+[2026-12-08 18:16:13.573] [info]  (main) updater error
+[2026-12-08 18:16:13.573] [info]  (main) Error: Can not find Squirrel
+    at AutoUpdater.checkForUpdates (node:electron/js2c/browser_init:2:3718)
+    at QLe (D:\a\test\test\dyad\out\dyad-win32-x64\resources\app.asar\.vite\build\main-CcjzzMWU.js:7565:9450)
+    at oec (D:\a\test\test\dyad\out\dyad-win32-x64\resources\app.asar\.vite\build\main-CcjzzMWU.js:7565:7921)
+    at Ttn (D:\a\test\test\dyad\out\dyad-win32-x64\resources\app.asar\.vite\build\main-CcjzzMWU.js:7565:46513)
+[2026-12-08 18:16:13.580] [info]  (windows_pagefile) Pagefile settings: { mode: 'auto' }
+[2026-12-08 18:16:13.590] [info]  (git_utils) Added safe directory: C:/Users/RUNNER~1/AppData/Local/Temp/dyad-e2e-tests-worker-0-1796753771903/dyad-apps/*
+[2026-12-08 18:16:14.174] [debug] (pro_handlers) IPC: get-user-budget called with args: [null]
+[2026-12-08 18:16:14.175] [debug] (pro_handlers) IPC: get-user-budget returned: {"usedCredits":100,"totalCredits":1000,"budgetResetDate":"2027-01-07T18:16:14.175Z","redactedUserId"...
+[2026-12-08 18:16:14.222] [info]  (remote_language_model_catalog) Cold start catalog request; waiting for initial remote fetch
+[2026-12-08 18:16:14.222] [info]  (remote_language_model_catalog) Fetching remote language model catalog {
+  catalogUrl: 'http://localhost:3500/api/language-model-catalog',
+  timeoutMs: 5000
+}
+[2026-12-08 18:16:14.227] [info]  (remote_language_model_catalog) Loaded remote language model catalog {
+  catalogUrl: 'http://localhost:3500/api/language-model-catalog',
+  version: 'e2e-test-catalog-v1',
+  providerCount: 3,
+  aliasCount: 9,
+  themeGenerationOptionCount: 3
+}
+[2026-12-08 18:16:14.227] [info]  (remote_language_model_catalog) Initialized language model catalog after cold start fetch {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  providerCount: 3,
+  aliasCount: 9
+}
+[2026-12-08 18:16:14.228] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.231] [info]  (pro_handlers) [get-subscription-status] Handling request
+[2026-12-08 18:16:14.232] [debug] (language_model_handlers) IPC: get-language-models-by-providers called with args: [null]
+[2026-12-08 18:16:14.233] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.233] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.235] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.235] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.236] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.236] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.236] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.237] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.237] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.238] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.238] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.239] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.239] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.239] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.240] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.240] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.241] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.241] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.242] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.242] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.243] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.243] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.244] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.245] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.245] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.245] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.246] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.246] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.247] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.247] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.247] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.248] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.248] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'openai',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: true
+}
+[2026-12-08 18:16:14.249] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'anthropic',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: true
+}
+[2026-12-08 18:16:14.249] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'google',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: true
+}
+[2026-12-08 18:16:14.249] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'vertex',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:14.250] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'openrouter',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:14.250] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'auto',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: true
+}
+[2026-12-08 18:16:14.251] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'azure',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:14.251] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'xai',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:14.251] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'bedrock',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:14.252] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'minimax',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:14.252] [debug] (language_model_handlers) IPC: get-language-models-by-providers returned: {"openai":[{"apiName":"gpt-6-luna","displayName":"GPT 6 Luna","description":"Sub-agent Explorer and ...
+[2026-12-08 18:16:14.253] [debug] (language_model_handlers) IPC: get-language-model-providers called with args: [null]
+[2026-12-08 18:16:14.254] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:14.254] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:14.255] [debug] (language_model_handlers) IPC: get-language-model-providers returned: [{"id":"openai","name":"OpenAI","gatewayPrefix":"","envVarName":"OPENAI_API_KEY","type":"cloud"},{"i...
+[2026-12-08 18:16:14.315] [debug] (themes_handlers) IPC: get-themes called with args: [null]
+[2026-12-08 18:16:14.316] [debug] (themes_handlers) IPC: get-themes returned: [{"id":"default","name":"Default Theme","description":"Balanced design system emphasizing aesthetics...
+[2026-12-08 18:16:14.316] [debug] (themes_handlers) IPC: get-custom-themes called with args: [null]
+[2026-12-08 18:16:14.317] [debug] (themes_handlers) IPC: get-custom-themes returned: []...
+[2026-12-08 18:16:14.511] [debug] (node_handlers) handling ipc: nodejs-status for platform: win32 and arch: x64
+[2026-12-08 18:16:14.519] [debug] (runShellCommand) Running command: node --version
+[2026-12-08 18:16:14.522] [debug] (runShellCommand) Running command: node --version
+[2026-12-08 18:16:14.526] [info]  (agent_tool_handlers) [agent-tool:get-tools] Handling request
+[2026-12-08 18:16:14.572] [debug] (runShellCommand) Command "node --version" succeeded with code 0: v24.13.1
+[2026-12-08 18:16:14.573] [debug] (runShellCommand) Running command: pnpm --config.pm-on-fail=ignore --version
+[2026-12-08 18:16:14.576] [debug] (runShellCommand) Command "node --version" succeeded with code 0: v24.13.1
+[2026-12-08 18:16:14.576] [debug] (runShellCommand) Running command: where node
+[2026-12-08 18:16:14.738] [debug] (runShellCommand) Command "where node" succeeded with code 0: C:\hostedtoolcache\windows\node\24.13.1\x64\node.exe
+C:\Program Files\nodejs\node.exe
+[2026-12-08 18:16:14.739] [info]  (node_handlers) Using existing pnpm 11.1.2; no managed install needed.
+[2026-12-08 18:16:14.893] [debug] (runShellCommand) Command "pnpm --config.pm-on-fail=ignore --version" succeeded with code 0: 10.33.2
+[2026-12-08 18:16:14.894] [debug] (runShellCommand) Running command: where.exe node
+[2026-12-08 18:16:14.984] [debug] (runShellCommand) Command "where.exe node" succeeded with code 0: C:\hostedtoolcache\windows\node\24.13.1\x64\node.exe
+C:\Program Files\nodejs\node.exe
+[2026-12-08 18:16:15.294] [debug] (language_model_handlers) IPC: create-custom-language-model-provider called with args: [{"id":"testing","name":"test-provider","apiBaseUrl":"http://10.1.1.60:3600/v1"}]
+[2026-12-08 18:16:15.296] [debug] (language_model_handlers) IPC: create-custom-language-model-provider returned: {"id":"testing","name":"test-provider","apiBaseUrl":"http://10.1.1.60:3600/v1","type":"custom"}...
+[2026-12-08 18:16:15.302] [debug] (language_model_handlers) IPC: get-language-model-providers called with args: [null]
+[2026-12-08 18:16:15.303] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.303] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.304] [debug] (language_model_handlers) IPC: get-language-model-providers returned: [{"id":"openai","name":"OpenAI","gatewayPrefix":"","envVarName":"OPENAI_API_KEY","type":"cloud"},{"i...
+[2026-12-08 18:16:15.304] [debug] (language_model_handlers) IPC: get-language-model-providers called with args: [null]
+[2026-12-08 18:16:15.305] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.305] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.306] [debug] (language_model_handlers) IPC: get-language-model-providers returned: [{"id":"openai","name":"OpenAI","gatewayPrefix":"","envVarName":"OPENAI_API_KEY","type":"cloud"},{"i...
+[2026-12-08 18:16:15.583] [debug] (language_model_handlers) IPC: get-language-models called with args: [{"providerId":"custom::testing"}]
+[2026-12-08 18:16:15.584] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.585] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.585] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.586] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.586] [debug] (language_model_handlers) IPC: get-language-models returned: []...
+[2026-12-08 18:16:15.924] [debug] (language_model_handlers) IPC: create-custom-language-model called with args: [{"providerId":"custom::testing","displayName":"test-model","apiName":"test-model"}]
+[2026-12-08 18:16:15.925] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.926] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.927] [debug] (language_model_handlers) IPC: create-custom-language-model returned: 1...
+[2026-12-08 18:16:15.928] [debug] (language_model_handlers) IPC: get-language-models called with args: [{"providerId":"custom::testing"}]
+[2026-12-08 18:16:15.929] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.929] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.929] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.930] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.930] [debug] (language_model_handlers) IPC: get-language-models returned: [{"id":1,"displayName":"test-model","apiName":"test-model","description":"","type":"custom"}]...
+[2026-12-08 18:16:15.931] [debug] (language_model_handlers) IPC: get-language-models-by-providers called with args: [null]
+[2026-12-08 18:16:15.931] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.931] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.932] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.932] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.933] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.933] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.933] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.934] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.934] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.934] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.935] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.935] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.936] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.936] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.936] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.937] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.937] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.938] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.938] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.938] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.939] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.939] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.939] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.940] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:15.941] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.941] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.942] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.942] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.943] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.943] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.943] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.944] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.944] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.944] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:15.945] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'openai',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: true
+}
+[2026-12-08 18:16:15.945] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'anthropic',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: true
+}
+[2026-12-08 18:16:15.946] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'google',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: true
+}
+[2026-12-08 18:16:15.946] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'vertex',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:15.946] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'openrouter',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:15.947] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'auto',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: true
+}
+[2026-12-08 18:16:15.947] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'azure',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:15.947] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'xai',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:15.948] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'bedrock',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:15.948] [debug] (language_model_helpers) Loading cloud models from builtin catalog {
+  providerId: 'minimax',
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  hasProviderModels: false
+}
+[2026-12-08 18:16:15.949] [debug] (language_model_handlers) IPC: get-language-models-by-providers returned: {"openai":[{"apiName":"gpt-6-luna","displayName":"GPT 6 Luna","description":"Sub-agent Explorer and ...
+[2026-12-08 18:16:17.331] [info]  (ollama_handler) Successfully fetched 2 models from Ollama
+[2026-12-08 18:16:17.332] [info]  (lmstudio_handler) Successfully fetched 2 models from LM Studio
+[2026-12-08 18:16:21.241] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:21.289] [debug] (git_utils) Created default .gitattributes in C:\Users\RUNNER~1\AppData\Local\Temp\dyad-e2e-tests-worker-0-1796753771903\dyad-apps\patient-shiba-roam
+[2026-12-08 18:16:21.290] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:21.321] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:21.351] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:21.382] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:21.951] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:22.066] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:22.100] [debug] (themes_handlers) IPC: set-app-theme called with args: [{"appId":1,"themeId":"default"}]
+[2026-12-08 18:16:22.101] [debug] (themes_handlers) IPC: set-app-theme returned: undefined...
+[2026-12-08 18:16:22.108] [debug] (node_handlers) handling ipc: nodejs-status for platform: win32 and arch: x64
+[2026-12-08 18:16:22.112] [debug] (runShellCommand) Running command: node --version
+[2026-12-08 18:16:22.123] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:22.124] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:22.126] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:22.126] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:22.130] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:22.130] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:22.132] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:22.154] [debug] (runShellCommand) Command "node --version" succeeded with code 0: v24.13.1
+[2026-12-08 18:16:22.155] [debug] (runShellCommand) Running command: where node
+[2026-12-08 18:16:22.172] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:22.172] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:22.175] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:22.219] [info]  (chat_stream_handlers) isDeepContextEnabled: undefined
+[2026-12-08 18:16:22.220] [info]  (chat_stream_handlers) Extracted codebase information from C:\Users\RUNNER~1\AppData\Local\Temp\dyad-e2e-tests-worker-0-1796753771903\dyad-apps\patient-shiba-roam
+[2026-12-08 18:16:22.220] [info]  (chat_stream_handlers) codebaseInfo: length 0 estimated tokens 0
+[2026-12-08 18:16:22.221] [info]  (chat_stream_handlers) Theme for app 1: default, prompt length: 2754 chars
+[2026-12-08 18:16:22.226] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:22.226] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:22.228] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:22.228] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:22.229] [debug] (runShellCommand) Command "where node" succeeded with code 0: C:\hostedtoolcache\windows\node\24.13.1\x64\node.exe
+C:\Program Files\nodejs\node.exe
+[2026-12-08 18:16:22.229] [info]  (node_handlers) Using existing pnpm 11.1.2; no managed install needed.
+[2026-12-08 18:16:22.241] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:22.241] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:22.242] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:22.242] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:22.253] [info]  (system_proxy_fetch) Model requests are using the system proxy: PROXY 127.0.0.1:9
+[2026-12-08 18:16:22.339] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:22.345] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:22.349] [debug] (themes_handlers) IPC: get-app-theme called with args: [{"appId":1}]
+[2026-12-08 18:16:22.350] [debug] (themes_handlers) IPC: get-app-theme returned: "default"...
+[2026-12-08 18:16:22.352] [debug] (app_handlers) App 1 selected for preview
+[2026-12-08 18:16:22.425] [debug] (app_runtime_service) Starting app 1 in path patient-shiba-roam
+[2026-12-08 18:16:22.862] [debug] (app_runtime_service) App 1 (PID: 8160) stdout: .../dyad-apps/patient-shiba-roam         | Progress: resolved 1, reused 0, downloaded 0, added 0
+
+[2026-12-08 18:16:22.961] [debug] (app_runtime_service) App 1 (PID: 8160) stdout: .../dyad-apps/patient-shiba-roam         | +376 ++++++++++++++++++++++++++++++++
+
+[2026-12-08 18:16:23.863] [debug] (app_runtime_service) App 1 (PID: 8160) stdout: .../dyad-apps/patient-shiba-roam         | Progress: resolved 376, reused 80, downloaded 9, added 0
+
+[2026-12-08 18:16:24.261] [error] (local_agent_handler) Local agent stream error: Error: net::ERR_PROXY_CONNECTION_FAILED
+[2026-12-08 18:16:24.263] [error] (local_agent_handler) Local agent error: Error: net::ERR_PROXY_CONNECTION_FAILED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:128444)
+    at SimpleURLLoaderWrapper.emit (node:events:508:28)
+[2026-12-08 18:16:24.269] [debug] (pro_handlers) IPC: get-user-budget called with args: [null]
+[2026-12-08 18:16:24.269] [debug] (pro_handlers) IPC: get-user-budget returned: {"usedCredits":100,"totalCredits":1000,"budgetResetDate":"2027-01-07T18:16:24.269Z","redactedUserId"...
+[2026-12-08 18:16:24.275] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:24.306] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:24.311] [debug] (proposal_handlers) IPC: get-proposal called with args: [{"chatId":1}]
+[2026-12-08 18:16:24.312] [debug] (proposal_handlers) IPC: get-proposal called for chatId: 1
+[2026-12-08 18:16:24.315] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:24.315] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:24.316] [debug] (proposal_handlers) Calculating codebase token count for chatId: 1
+[2026-12-08 18:16:24.318] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:24.321] [debug] (token_count_handlers) IPC: chat:count-tokens called with args: [{"chatId":1,"input":""}]
+[2026-12-08 18:16:24.324] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:24.325] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:24.328] [debug] (pro_handlers) IPC: get-user-budget called with args: [null]
+[2026-12-08 18:16:24.329] [debug] (pro_handlers) IPC: get-user-budget returned: {"usedCredits":100,"totalCredits":1000,"budgetResetDate":"2027-01-07T18:16:24.329Z","redactedUserId"...
+[2026-12-08 18:16:24.334] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:24.340] [debug] (git_utils) Filtering WSL-related PATH entry: C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+[2026-12-08 18:16:24.363] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:24.364] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:24.365] [debug] (token_count_handlers) IPC: chat:count-tokens returned: {"estimatedTotalTokens":9591,"actualMaxTokens":null,"messageHistoryTokens":36,"codebaseTokens":0,"me...
+[2026-12-08 18:16:24.471] [debug] (utils/codebase) extractCodebase: time taken 154
+[2026-12-08 18:16:24.472] [debug] (remote_language_model_catalog) Returning cached language model catalog {
+  source: 'remote',
+  version: 'e2e-test-catalog-v1',
+  expiresAt: '2026-12-08T19:16:14.226Z'
+}
+[2026-12-08 18:16:24.473] [debug] (language_model_helpers) Loaded builtin catalog for provider list { source: 'remote', version: 'e2e-test-catalog-v1', providerCount: 3 }
+[2026-12-08 18:16:24.473] [debug] (proposal_handlers) Token usage: 6500/100000 (6.5%)
+[2026-12-08 18:16:24.474] [debug] (proposal_handlers) IPC: get-proposal returned: {"proposal":{"type":"action-proposal","actions":[{"id":"keep-going"}]},"chatId":1,"messageId":2}...
