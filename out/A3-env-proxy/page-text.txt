@@ -1,0 +1,73 @@
+LO
+lunar-otter-chase
+LO
+lunar-otter-chase
+New Chat
+CPU
+RAM
+Toggle Menu
+Apps
+Settings
+Library
+Templates
+Plugins
+Help
+New Chat
+Version 1
+
+hi
+
+file1.txt
+file1.txt
+Edit
+
+More EOM
+
+test-model
+less than a minute ago
+Undo
+Retry
+
+Get notified about chat events.
+
+Enable
+
+
+
+
+Ask Dyad to build...
+Build
+test-model
+Pro
+Preview
+Code
+Publish
+Configure
+Preparing preview
+·
+.../dyad-apps/lunar-otter-chase | Progress: resolved 376, reused 0, downloaded 65, added 16
+18:30:53
+INFO
+Connecting to app...
+18:30:55
+INFO
+.../dyad-apps/lunar-otter-chase          | Progress: resolved 1, reused 0, downloaded 0, added 0
+
+18:30:55
+INFO
+.../dyad-apps/lunar-otter-chase          | +376 ++++++++++++++++++++++++++++++++
+
+18:30:56
+INFO
+.../dyad-apps/lunar-otter-chase          | Progress: resolved 376, reused 0, downloaded 9, added 0
+
+18:30:57
+INFO
+.../dyad-apps/lunar-otter-chase          | Progress: resolved 376, reused 0, downloaded 25, added 4
+
+18:30:58
+INFO
+.../dyad-apps/lunar-otter-chase          | Progress: resolved 376, reused 0, downloaded 65, added 16
+
+System Messages
+.../dyad-apps/lunar-otter-chase | Progress: resolved 376, reused 0, downloaded 65, added 16
