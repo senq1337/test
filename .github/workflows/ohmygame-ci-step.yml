@@ -1,0 +1,46 @@
+# Runs the new install-windows CI step (kits/ohmygame/ci-iex-step.ps1, copied verbatim from the PR branch's ci.yml)
+# against the PR branch (should pass) and upstream dev (should fail: proves the step guards the bug).
+# The package is the official omg-windows-x64 CI artifact, so no 20-minute build here.
+name: ohmygame-ci-step
+on:
+  workflow_dispatch:
+  push:
+    paths: ['kits/ohmygame/ci-iex-step.ps1', '.github/workflows/ohmygame-ci-step.yml']
+permissions:
+  contents: read
+jobs:
+  step:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: pr-branch, repo: senq1337/ohmygame, ref: fix/install-non-ascii-temp }
+          - { name: upstream-dev, repo: WhiteTowerAI/ohmygame, ref: dev }
+    name: ${{ matrix.name }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: kit }
+      - uses: actions/checkout@v5
+        with: { repository: '${{ matrix.repo }}', ref: '${{ matrix.ref }}', path: omg }
+      - name: Official package into RUNNER_TEMP\hand-out
+        shell: pwsh
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          $dest = "$env:RUNNER_TEMP\hand-out"
+          $ids = (gh run list -R WhiteTowerAI/ohmygame -b dev -s success -L 30 --json databaseId | ConvertFrom-Json).databaseId
+          foreach ($id in $ids) {
+            gh run download $id -R WhiteTowerAI/ohmygame -n omg-windows-x64 -D $dest 2>&1 | Out-Host
+            if ($LASTEXITCODE -eq 0 -and (Test-Path "$dest\omg-win32-x64.tar.gz")) { "package from run $id"; break }
+          }
+          if (-not (Test-Path "$dest\omg-win32-x64.tar.gz")) { throw 'no package' }
+          Copy-Item omg\install.ps1 $dest\install.ps1 -Force
+      - name: The new CI step, verbatim
+        shell: powershell
+        working-directory: omg
+        env:
+          OMG_KEEP_PATH: "1"
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ([scriptblock]::Create((Get-Content -Raw -Encoding UTF8 ..\kit\kits\ohmygame\ci-iex-step.ps1)))
