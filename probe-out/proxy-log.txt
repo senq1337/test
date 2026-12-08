@@ -1,0 +1,3 @@
+18:11:16 proxy logger listening on 127.0.0.1:8899. Keep this window open.
+18:11:25 CONNECT example.com:443
+18:11:27 CONNECT example.com:443

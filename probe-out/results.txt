@@ -1,0 +1,24 @@
+﻿Electron proxy probe, 2026-12-08 18:10:50
+OS: Microsoft Windows Server 2025 Datacenter build 26100; locale: en-US; user: runneradmin
+качаю Node v24.18.0 (x64)...
+ставлю electron@40.0.0 (около 100 МБ)...
+
+[off] прокси выключен | Chromium видит: DIRECT
+  Node fetch (как в Dyad): OK 200 за 127 мс
+  net.fetch (Chromium):    OK 200 за 230 мс
+
+[dead] системный прокси 127.0.0.1:9 (мёртвый) | Chromium видит: PROXY 127.0.0.1:9
+  Node fetch (как в Dyad): OK 200 за 183 мс
+  net.fetch (Chromium):    ОШИБКА: net::ERR_PROXY_CONNECTION_FAILED
+
+[logger] системный прокси = логгер | соединений к example.com через прокси: 1 (ожидаем 1, только от net.fetch)
+    18:11:25 CONNECT example.com:443
+
+[env] системный прокси выключен, HTTPS_PROXY=логгер + NODE_USE_ENV_PROXY=1 | соединений через прокси: 1
+    18:11:27 CONNECT example.com:443
+
+=== ВЕРДИКТ ===
+ПОДТВЕРЖДЕНО: в Electron 40.0.0 main-процесс fetch (Node 24.11.1) идёт МИМО системного прокси Windows, а Chromium net его соблюдает. Dyad шлёт AI-запросы именно через этот fetch.
+Обходной путь работает: с HTTPS_PROXY + NODE_USE_ENV_PROXY=1 Node fetch идёт через прокси.
+
+Готово. Результат: C:\dyad-test\probe-out\results.txt. Песочницу можно закрыть.

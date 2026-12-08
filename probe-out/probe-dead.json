@@ -1,0 +1,23 @@
+{
+  "phase": "dead",
+  "target": "https://example.com/",
+  "electron": "40.0.0",
+  "node": "24.11.1",
+  "chromiumProxyForUrl": "PROXY 127.0.0.1:9",
+  "env": {
+    "HTTPS_PROXY": "",
+    "NODE_USE_ENV_PROXY": ""
+  },
+  "nodeFetch": {
+    "label": "global fetch (Node/undici), what Dyad uses for AI",
+    "ok": true,
+    "status": 200,
+    "ms": 183
+  },
+  "netFetch": {
+    "label": "electron net.fetch (Chromium)",
+    "ok": false,
+    "error": "net::ERR_PROXY_CONNECTION_FAILED",
+    "ms": 2026
+  }
+}
