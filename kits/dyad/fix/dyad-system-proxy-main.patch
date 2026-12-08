@@ -1,0 +1,363 @@
+From 628b6ecc61f0487d9d0ba22bc5d33018954f1f54 Mon Sep 17 00:00:00 2001
+From: senq1337 <senq1337@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 19:22:34 +0000
+Subject: [PATCH] fix: send model requests through the system proxy on Windows
+
+Main-process AI SDK clients used Node's global fetch (undici), which ignores
+the WinINET system proxy (Settings > Proxy, PAC/WPAD, VPN clients that set it).
+Behind such a proxy, chat, API key checks and the help bot failed or went
+direct while the renderer worked.
+
+createSystemProxyFetch asks session.resolveProxy for the URL: DIRECT keeps the
+current fetch (no behavior change without a proxy); a proxy rule sends the
+request through electron net.fetch, which uses Chromium's proxy settings.
+The e2e test fetch override still wins in test builds.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015xsZcgYTEBbXSMdEKcJFeU
+---
+ src/ipc/handlers/help_bot_handlers.ts         |   4 +-
+ .../provider_api_key_validation_service.ts    |   8 +-
+ src/ipc/utils/get_model_client.ts             |   5 +-
+ src/ipc/utils/system_proxy_fetch.test.ts      | 118 ++++++++++++++++++
+ src/ipc/utils/system_proxy_fetch.ts           | 118 ++++++++++++++++++
+ 5 files changed, 245 insertions(+), 8 deletions(-)
+ create mode 100644 src/ipc/utils/system_proxy_fetch.test.ts
+ create mode 100644 src/ipc/utils/system_proxy_fetch.ts
+
+diff --git a/src/ipc/handlers/help_bot_handlers.ts b/src/ipc/handlers/help_bot_handlers.ts
+index 5b728c2..3cd8143 100644
+--- a/src/ipc/handlers/help_bot_handlers.ts
++++ b/src/ipc/handlers/help_bot_handlers.ts
+@@ -15,7 +15,7 @@ import {
+ } from "@ai-sdk/openai";
+ import { createTypedHandler } from "./base";
+ import { helpContracts } from "../types/help";
+-import { getTestFetchOption } from "../utils/test_fetch_override";
++import { getMainProcessFetchOption } from "../utils/system_proxy_fetch";
+ import { resolveBuiltinModelAlias } from "../shared/remote_language_model_catalog";
+ import { DyadError, DyadErrorKind } from "@/errors/dyad_error";
+ 
+@@ -68,7 +68,7 @@ export function registerHelpBotHandlers() {
+       const provider = createOpenAI({
+         baseURL: "https://helpchat.dyad.sh/v1",
+         apiKey,
+-        ...getTestFetchOption(),
++        ...getMainProcessFetchOption(),
+       });
+       const helpBotModel = await resolveBuiltinModelAlias(
+         "dyad/help-bot/default",
+diff --git a/src/ipc/services/provider_api_key_validation_service.ts b/src/ipc/services/provider_api_key_validation_service.ts
+index ef1e0b6..84b93a4 100644
+--- a/src/ipc/services/provider_api_key_validation_service.ts
++++ b/src/ipc/services/provider_api_key_validation_service.ts
+@@ -15,7 +15,7 @@ import { createDyadEngine } from "@/ipc/utils/llm_engine_provider";
+ import { fastTextOutput } from "@/ipc/utils/stream_text_utils";
+ import { IS_TEST_BUILD } from "@/ipc/utils/test_utils";
+ import { getDyadEngineBaseUrl } from "@/ipc/utils/dyad_engine_url";
+-import { getTestFetchOption } from "@/ipc/utils/test_fetch_override";
++import { getMainProcessFetchOption } from "@/ipc/utils/system_proxy_fetch";
+ import { getOpenRouterAppAttributionHeaders } from "@/ipc/utils/openrouter_attribution";
+ import { GPT_5_6_LUNA_MODEL_NAME } from "@/ipc/shared/language_model_constants";
+ 
+@@ -126,7 +126,7 @@ export async function validateProviderApiKey({
+  * without using quota.
+  */
+ async function validateGoogleApiKey(apiKey: string): Promise<{ ok: true }> {
+-  const fetchImpl = getTestFetchOption().fetch ?? fetch;
++  const fetchImpl = getMainProcessFetchOption().fetch;
+   const controller = new AbortController();
+   const timer = setTimeout(() => controller.abort(), VALIDATION_TIMEOUT_MS);
+   try {
+@@ -210,7 +210,7 @@ async function createValidationModel(
+         apiKey,
+         baseURL: getOpenRouterBaseUrl(),
+         headers: getOpenRouterAppAttributionHeaders(),
+-        ...getTestFetchOption(),
++        ...getMainProcessFetchOption(),
+       });
+       return openrouter("openrouter/free");
+     }
+@@ -220,7 +220,7 @@ async function createValidationModel(
+         apiKey,
+         modelSelection: DYAD_VALIDATION_MODEL,
+         baseURL: getDyadEngineBaseUrl(),
+-        ...getTestFetchOption(),
++        ...getMainProcessFetchOption(),
+         dyadOptions: {
+           enableLazyEdits: false,
+           enableSmartFilesContext: false,
+diff --git a/src/ipc/utils/get_model_client.ts b/src/ipc/utils/get_model_client.ts
+index 3d95c21..fb8e972 100644
+--- a/src/ipc/utils/get_model_client.ts
++++ b/src/ipc/utils/get_model_client.ts
+@@ -46,7 +46,7 @@ import { createOllamaProvider } from "./ollama_provider";
+ import { getOllamaApiUrl } from "../handlers/local_model_ollama_handler";
+ import { createFallback } from "./fallback_ai_model";
+ import { getDyadEngineBaseUrl } from "./dyad_engine_url";
+-import { getTestFetchOption } from "./test_fetch_override";
++import { getMainProcessFetchOption } from "./system_proxy_fetch";
+ import { DyadError, DyadErrorKind } from "@/errors/dyad_error";
+ import {
+   findInvalidProviderApiKeyCharacter,
+@@ -70,7 +70,8 @@ import { subscriptionBillingKey } from "../services/subscription_billing";
+ export { setModelClientFetchForTesting } from "./test_fetch_override";
+ 
+ function getModelClientFetchOption(): { fetch?: FetchFunction } {
+-  return getTestFetchOption();
++  // Test override first, otherwise honour the OS proxy (see system_proxy_fetch.ts).
++  return getMainProcessFetchOption();
+ }
+ 
+ const AUTO_MODEL_ALIASES = [
+diff --git a/src/ipc/utils/system_proxy_fetch.test.ts b/src/ipc/utils/system_proxy_fetch.test.ts
+new file mode 100644
+index 0000000..7b0a6fa
+--- /dev/null
++++ b/src/ipc/utils/system_proxy_fetch.test.ts
+@@ -0,0 +1,118 @@
++import { describe, expect, it, vi } from "vitest";
++import {
++  createSystemProxyFetch,
++  isDirectProxyRule,
++  type ElectronNetDeps,
++} from "./system_proxy_fetch";
++
++vi.mock("electron-log", () => ({
++  default: { scope: () => ({ info: vi.fn(), warn: vi.fn() }) },
++}));
++
++function setup(rule: string | Error) {
++  const resolveProxy = vi.fn(async () => {
++    if (rule instanceof Error) throw rule;
++    return rule;
++  });
++  const netFetch = vi.fn(async () => new Response("via-net"));
++  const baseFetch = vi.fn(async () => new Response("via-base"));
++  const electron: ElectronNetDeps = {
++    net: { fetch: netFetch },
++    session: { defaultSession: { resolveProxy } },
++  };
++  const proxyFetch = createSystemProxyFetch(
++    () => electron,
++    () => baseFetch as unknown as typeof fetch,
++  );
++  return { proxyFetch, resolveProxy, netFetch, baseFetch };
++}
++
++const URL_ = "https://api.example.com/v1/chat/completions";
++const INIT: RequestInit = {
++  method: "POST",
++  headers: { authorization: "Bearer test", "content-type": "application/json" },
++  body: JSON.stringify({ model: "m", stream: true }),
++};
++
++describe("isDirectProxyRule", () => {
++  it.each([
++    ["DIRECT", true],
++    [" direct ", true],
++    ["", true],
++    ["PROXY 127.0.0.1:8080", false],
++    ["PROXY a:1; DIRECT", false],
++    ["DIRECT; PROXY a:1", true],
++    ["SOCKS5 127.0.0.1:1080", false],
++    ["HTTPS proxy.corp:443", false],
++  ])("%j -> %s", (rule, expected) => {
++    expect(isDirectProxyRule(rule)).toBe(expected);
++  });
++});
++
++describe("createSystemProxyFetch", () => {
++  it("keeps the global fetch path when Chromium says DIRECT", async () => {
++    const { proxyFetch, resolveProxy, netFetch, baseFetch } = setup("DIRECT");
++    const res = await proxyFetch(URL_, INIT);
++    expect(await res.text()).toBe("via-base");
++    expect(resolveProxy).toHaveBeenCalledWith(URL_);
++    expect(baseFetch).toHaveBeenCalledWith(URL_, INIT);
++    expect(netFetch).not.toHaveBeenCalled();
++  });
++
++  it("goes through net.fetch, without cookies, when a system proxy applies", async () => {
++    const { proxyFetch, netFetch, baseFetch } = setup("PROXY 127.0.0.1:8899");
++    const res = await proxyFetch(URL_, INIT);
++    expect(await res.text()).toBe("via-net");
++    expect(baseFetch).not.toHaveBeenCalled();
++    expect(netFetch).toHaveBeenCalledWith(URL_, {
++      ...INIT,
++      credentials: "omit",
++    });
++  });
++
++  it("uses the proxy for PAC results that list a proxy before DIRECT", async () => {
++    const { proxyFetch, netFetch } = setup("PROXY corp:3128; DIRECT");
++    await proxyFetch(URL_, INIT);
++    expect(netFetch).toHaveBeenCalledTimes(1);
++  });
++
++  it("accepts URL objects and passes Request objects through unchanged", async () => {
++    const { proxyFetch, netFetch, resolveProxy } = setup("PROXY p:1");
++    await proxyFetch(new URL(URL_), INIT);
++    expect(netFetch).toHaveBeenLastCalledWith(URL_, expect.anything());
++    const req = new Request(URL_, { method: "POST", body: "x" });
++    await proxyFetch(req, undefined);
++    expect(resolveProxy).toHaveBeenLastCalledWith(URL_);
++    expect(netFetch).toHaveBeenLastCalledWith(req, { credentials: "omit" });
++  });
++
++  it("falls back to the direct path if resolving the proxy fails", async () => {
++    const { proxyFetch, netFetch, baseFetch } = setup(new Error("boom"));
++    await proxyFetch(URL_, INIT);
++    expect(baseFetch).toHaveBeenCalledWith(URL_, INIT);
++    expect(netFetch).not.toHaveBeenCalled();
++  });
++
++  it("outside Electron (no net/session) behaves exactly like the global fetch", async () => {
++    const baseFetch = vi.fn(async () => new Response("via-base"));
++    const proxyFetch = createSystemProxyFetch(
++      () => ({}),
++      () => baseFetch as unknown as typeof fetch,
++    );
++    await proxyFetch(URL_, INIT);
++    expect(baseFetch).toHaveBeenCalledWith(URL_, INIT);
++  });
++
++  it("reads the global fetch at call time, not when the client is built", async () => {
++    const first = vi.fn(async () => new Response("first"));
++    const second = vi.fn(async () => new Response("second"));
++    let current = first;
++    const proxyFetch = createSystemProxyFetch(
++      () => ({}),
++      () => current as unknown as typeof fetch,
++    );
++    current = second;
++    expect(await (await proxyFetch(URL_, INIT)).text()).toBe("second");
++    expect(first).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/ipc/utils/system_proxy_fetch.ts b/src/ipc/utils/system_proxy_fetch.ts
+new file mode 100644
+index 0000000..2c2e09a
+--- /dev/null
++++ b/src/ipc/utils/system_proxy_fetch.ts
+@@ -0,0 +1,118 @@
++/**
++ * Proxy-aware fetch for model requests made from the main process.
++ *
++ * Model clients run in the Electron main process, where the global `fetch` is
++ * Node's (undici). It never reads the OS proxy configuration, so on networks
++ * that require a proxy (corporate proxies, VPN clients in "system proxy" mode)
++ * every AI request goes out directly and times out or gets geo-blocked, while
++ * the same URL works in the browser. Chromium's stack does honour the system
++ * proxy, PAC and WPAD, and Dyad already relies on it for the managed Node.js
++ * download (`net.request` in managed_node.ts).
++ *
++ * For each request we ask Chromium which proxy applies to the URL:
++ * - DIRECT (no proxy configured, the common case): unchanged behaviour, the
++ *   request goes through the global fetch, so errors keep their undici shape
++ *   (`UND_ERR_*` codes the retry logic and request logging rely on).
++ * - anything else: the request goes through electron's `net.fetch`, which uses
++ *   that proxy. These users could not reach the provider at all before.
++ */
++import type { FetchFunction } from "@ai-sdk/provider-utils";
++import log from "electron-log";
++import { getElectron } from "@/paths/paths";
++import { getTestFetchOption } from "./test_fetch_override";
++
++const logger = log.scope("system_proxy_fetch");
++
++/** The slice of the electron module this wrapper needs (injectable for tests). */
++export interface ElectronNetDeps {
++  net?: {
++    fetch: (input: string | Request, init?: RequestInit) => Promise<Response>;
++  };
++  session?: {
++    defaultSession?: { resolveProxy: (url: string) => Promise<string> };
++  };
++}
++
++/**
++ * `session.resolveProxy` returns a PAC-style rule list such as "DIRECT",
++ * "PROXY 127.0.0.1:8080", "PROXY a:1; DIRECT" or "SOCKS5 h:1080". Chromium
++ * tries the entries in order, so only the first one decides the route.
++ */
++export function isDirectProxyRule(rule: string | undefined): boolean {
++  const first = (rule ?? "").split(";")[0].trim().toUpperCase();
++  return first === "" || first === "DIRECT";
++}
++
++function urlOf(input: Parameters<FetchFunction>[0]): string {
++  if (typeof input === "string") return input;
++  if (input instanceof URL) return input.href;
++  return input.url;
++}
++
++export function createSystemProxyFetch(
++  getElectron: () => ElectronNetDeps,
++  // Resolved at call time so tests (and anything else) that stub the global
++  // fetch after the client is built are still respected.
++  getBaseFetch: () => typeof fetch = () => globalThis.fetch,
++): FetchFunction {
++  let lastLoggedRule: string | undefined;
++
++  return async (input, init) => {
++    const electron = getElectron();
++    const resolveProxy = electron.session?.defaultSession?.resolveProxy;
++    const netFetch = electron.net?.fetch;
++
++    let rule = "DIRECT";
++    if (resolveProxy && netFetch) {
++      try {
++        rule = await resolveProxy.call(
++          electron.session!.defaultSession,
++          urlOf(input),
++        );
++      } catch (error) {
++        logger.warn(
++          "Could not resolve the system proxy; sending the model request directly.",
++          error,
++        );
++      }
++    }
++
++    if (isDirectProxyRule(rule)) {
++      return getBaseFetch()(input, init);
++    }
++
++    if (rule !== lastLoggedRule) {
++      // The rule only holds proxy host:port, never URLs or credentials.
++      logger.info(`Model requests are using the system proxy: ${rule}`);
++      lastLoggedRule = rule;
++    }
++    const request =
++      typeof input === "string" || input instanceof URL ? String(input) : input;
++    // credentials: "omit" keeps the default session's cookies off model
++    // requests (same as gitlab_client.ts does for its net.fetch calls).
++    return netFetch!(request, { ...init, credentials: "omit" });
++  };
++}
++
++let defaultSystemProxyFetch: FetchFunction | undefined;
++
++/** Shared instance backed by the real electron module. */
++export function getSystemProxyFetch(): FetchFunction {
++  defaultSystemProxyFetch ??= createSystemProxyFetch(
++    // Outside Electron (unit tests, scripts) this is {} and every request
++    // takes the unchanged global-fetch path.
++    () => (getElectron() as ElectronNetDeps | undefined) ?? {},
++  );
++  return defaultSystemProxyFetch;
++}
++
++/**
++ * Spread into main-process AI-SDK factories instead of `getTestFetchOption()`:
++ * the test override still wins; otherwise requests honour the OS proxy.
++ */
++export function getMainProcessFetchOption(): { fetch: FetchFunction } {
++  const testOption = getTestFetchOption();
++  return testOption.fetch
++    ? { fetch: testOption.fetch }
++    : { fetch: getSystemProxyFetch() };
++}
+-- 
+2.43.0
+

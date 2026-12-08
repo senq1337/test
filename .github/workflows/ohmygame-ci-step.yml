@@ -44,3 +44,5 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           & ([scriptblock]::Create((Get-Content -Raw -Encoding UTF8 ..\kit\kits\ohmygame\ci-iex-step.ps1)))
+          "step finished: ok=$? LASTEXITCODE=$global:LASTEXITCODE errors=$($Error.Count)"
+          $Error | ForEach-Object { "ERR: $_ @ $($_.InvocationInfo.PositionMessage)" }
