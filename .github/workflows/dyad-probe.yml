@@ -1,0 +1,34 @@
+# Dyad bug A, mechanism only: does a plain fetch in Electron 40's main process ignore the Windows system proxy?
+name: dyad-probe
+on:
+  workflow_dispatch:
+  push:
+    paths: ['kits/dyad/probe/**', 'kits/dyad/proxy-logger.mjs', '.github/workflows/dyad-probe.yml']
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Stage kit at C:\dyad-test (same paths the scripts expect)
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force C:\dyad-test | Out-Null
+          Copy-Item kits\dyad\probe C:\dyad-test\ -Recurse -Force
+          Copy-Item kits\dyad\proxy-logger.mjs C:\dyad-test\
+      - name: Run probe (Windows PowerShell 5.1, like a normal user)
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File C:\dyad-test\probe\run-probe.ps1
+      - name: Results
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Content C:\dyad-test\probe-out\results.txt -Encoding utf8
+          "## dyad-probe`n``````" | Add-Content $env:GITHUB_STEP_SUMMARY
+          Get-Content C:\dyad-test\probe-out\results.txt -Encoding utf8 | Add-Content $env:GITHUB_STEP_SUMMARY
+          '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dyad-probe-out
+          path: C:\dyad-test\probe-out

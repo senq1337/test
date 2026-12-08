@@ -1,0 +1,77 @@
+--- install.orig.ps1	2026-12-08 15:26:32.611732562 +0000
++++ install.ps1	2026-12-08 15:27:06.892176438 +0000
+@@ -14,29 +14,33 @@
+ # OMG_KEEP_PATH     set to leave your PATH as it is (the tests do)
+ # OMG_START_MENU    instead of your Start menu's Programs folder, for the desktop app's shortcut
+ param([switch]$Uninstall)
++# `irm | iex` runs this in the person's own session: the child scope keeps $ErrorActionPreference, these variables and
++# functions from staying there after it ends, and `throw` and `return` stand in for exiting, which would close their
++# window before they could read why.
++& {
+ $ErrorActionPreference = "Stop"
+ 
+ # Run from a folder that has the package beside it (a downloaded build), that folder.
+ $Mirror = "https://updates.ohmygame.ai/desktop/omg/latest"
+-$Download = if ($env:OMG_DOWNLOAD_URL) { $env:OMG_DOWNLOAD_URL } elseif ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "omg-win32-*.tar.gz"))) { $PSScriptRoot } else { $Mirror }
++$Source = @{ Url = $null }
++$Source.Url = if ($env:OMG_DOWNLOAD_URL) { $env:OMG_DOWNLOAD_URL } elseif ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "omg-win32-*.tar.gz"))) { $PSScriptRoot } else { $Mirror }
+ $Data = if ($env:OMG_INSTALL_DIR) { $env:OMG_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA "omg" }
+ $Bin = Join-Path $Data "bin"
+ # The old Electron app's shortcut had this name too: the new app has its name and id, so it takes the shortcut over.
+ $StartMenu = if ($env:OMG_START_MENU) { $env:OMG_START_MENU } else { [Environment]::GetFolderPath("Programs") }
+ $Shortcut = Join-Path $StartMenu "OhMyGame.lnk"
+ 
+-function Fail($message) {
+-  Write-Error "omg install: $message" -ErrorAction Continue
+-  exit 1
+-}
++# Run with -File (install.cmd), a thrown error still makes PowerShell exit with 1.
++function Fail($message) { throw "omg install: $message" }
+ 
+ function Fetch($name, $target) {
++  $Download = $Source.Url
+   if ($Download -match "^https?://") {
+     try { Invoke-WebRequest -UseBasicParsing -Uri "$Download/$name" -OutFile $target } catch {
+       if ($Download -ne $Mirror) { Fail "Could not download $Download/$name." }
+       # The latest GitHub release has the same files.
+       Write-Host "Could not reach $Mirror; trying GitHub."
+-      $script:Download = "https://github.com/WhiteTowerAI/ohmygame/releases/latest/download"
++      $Source.Url = "https://github.com/WhiteTowerAI/ohmygame/releases/latest/download"
+       Fetch $name $target
+     }
+   } elseif (Test-Path (Join-Path $Download $name)) {
+@@ -62,14 +66,14 @@
+ function Get-ShortcutTarget { if (Test-Path $Shortcut) { (New-Object -ComObject WScript.Shell).CreateShortcut($Shortcut).TargetPath } }
+ 
+ if ($Uninstall) {
+-  if (-not (Test-Path $Data)) { Write-Output "omg is not installed in $Data."; exit 0 }
++  if (-not (Test-Path $Data)) { Write-Output "omg is not installed in $Data."; return }
+   Stop-Engine
+   if (-not $KeepPath -and (Test-OnPath $Bin)) { Set-UserPath ((((Get-UserPath) -split ";") | Where-Object { $_ -and $_ -ne $Bin }) -join ";") }
+   # Only ours: one the old app put back points at the old app.
+   if ((Get-ShortcutTarget) -eq (Join-Path $Bin "omg-desktop.exe")) { Remove-Item -Force $Shortcut }
+   Remove-Item -Recurse -Force $Data
+   Write-Output "Removed omg. Your games, and its settings and sign-in in ~\.ohmygame, are still there."
+-  exit 0
++  return
+ }
+ 
+ $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
+@@ -86,7 +90,11 @@
+   $stream = [IO.File]::OpenRead($archive)
+   try { $actual = -join ([Security.Cryptography.SHA256]::Create().ComputeHash($stream) | ForEach-Object { $_.ToString("x2") }) } finally { $stream.Dispose() }
+   if ($actual -ne $expected) { Fail "The download is damaged (its SHA-256 doesn't match). Nothing was changed." }
+-  & (Join-Path $env:SystemRoot "System32\tar.exe") -xzf $archive -C $work
++  # Windows' tar turns its arguments into the ANSI code page, so a temp folder under a Cyrillic user name on English
++  # Windows, or a Chinese one on Russian Windows, comes out as "????" and nothing unpacks. Names relative to its own
++  # working folder stay ASCII.
++  Push-Location $work
++  try { & (Join-Path $env:SystemRoot "System32\tar.exe") -xzf "$name.tar.gz" -C . } finally { Pop-Location }
+   if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $work "$name\bin\omg.exe"))) { Fail "The download has no bin\omg.exe. Nothing was changed." }
+ 
+   Stop-Engine
+@@ -117,3 +125,4 @@
+ } finally {
+   Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
+ }
++}

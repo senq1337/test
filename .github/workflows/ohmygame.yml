@@ -1,0 +1,51 @@
+# OhMyGame dev-branch install.ps1: non-ASCII TEMP + irm|iex session leaks. Original vs kits/ohmygame/patch/install.ps1.
+name: ohmygame
+on:
+  workflow_dispatch:
+  push:
+    paths: ['kits/ohmygame/**', '.github/workflows/ohmygame.yml']
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Stage kit at C:\ohmygame-test
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force C:\ohmygame-test\hand-out | Out-Null
+          Copy-Item kits\ohmygame\* C:\ohmygame-test\ -Recurse -Force
+      - name: Get the CI build of omg (artifact omg-windows-x64 from WhiteTowerAI/ohmygame, branch dev)
+        shell: pwsh
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          $dest = 'C:\ohmygame-test\hand-out'
+          $ids = @('48044493658')   # the run the recon used (dev 86857f1); newer successful dev runs after it
+          $ids += (gh run list -R WhiteTowerAI/ohmygame -b dev -s success -L 30 --json databaseId | ConvertFrom-Json).databaseId
+          foreach ($id in $ids) {
+            gh run download $id -R WhiteTowerAI/ohmygame -n omg-windows-x64 -D $dest 2>&1 | Out-Host
+            if ($LASTEXITCODE -eq 0 -and (Test-Path "$dest\install.ps1")) { "artifact from run $id" | Tee-Object C:\ohmygame-test\artifact-run.txt; break }
+          }
+          Get-ChildItem $dest | Format-Table Name, Length
+          if (-not (Test-Path "$dest\install.ps1")) { throw 'could not download omg-windows-x64' }
+      - name: Autotest (Windows PowerShell 5.1)
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File C:\ohmygame-test\omg-autotest.ps1
+      - name: Results
+        if: always()
+        shell: pwsh
+        run: |
+          $r = 'C:\ohmygame-test\results\results.txt'
+          if (Test-Path $r) {
+            Get-Content $r -Encoding utf8
+            "## ohmygame`n``````" | Add-Content $env:GITHUB_STEP_SUMMARY
+            Get-Content $r -Encoding utf8 | Add-Content $env:GITHUB_STEP_SUMMARY
+            '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ohmygame-results
+          path: |
+            C:\ohmygame-test\results
+            C:\ohmygame-test\artifact-run.txt

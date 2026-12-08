@@ -1,0 +1,67 @@
+# Dyad bug A in the real app (and #3513): Dyad's own Playwright e2e harness + fake LLM, on Windows.
+# variant orig = Dyad v1.25.0 as released; patched = v1.25.0 + kits/dyad/fix/dyad-system-proxy.patch
+name: dyad-e2e
+on:
+  workflow_dispatch:
+  push:
+    paths: ['kits/dyad/**', '.github/workflows/dyad-e2e.yml']
+jobs:
+  e2e:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [orig, patched]
+    runs-on: windows-2022   # same image Dyad's own CI uses for Windows e2e
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: repro }
+      - uses: actions/checkout@v5
+        with: { repository: dyad-sh/dyad, ref: v1.25.0, path: dyad }
+      - name: Apply the fix (patched only)
+        if: matrix.variant == 'patched'
+        run: git -C dyad apply --verbose ../repro/kits/dyad/fix/dyad-system-proxy.patch
+      - name: Add the repro spec and let it pick the provider base URL
+        shell: pwsh
+        run: |
+          Copy-Item repro/kits/dyad/e2e/proxy_repro.spec.ts dyad/e2e-tests/
+          $f = 'dyad/e2e-tests/helpers/page-objects/components/Settings.ts'
+          $c = Get-Content $f -Raw
+          $old = '.fill(`http://localhost:${this.fakeLlmPort}/v1`);'
+          $new = '.fill(process.env.PROXY_REPRO_BASE ?? `http://localhost:${this.fakeLlmPort}/v1`);'
+          if (-not $c.Contains($old)) { throw 'Settings.ts changed upstream, hook not applied' }
+          Set-Content $f $c.Replace($old, $new) -NoNewline
+      - uses: actions/setup-node@v5
+        with:
+          node-version: v24.13.1
+          cache: npm
+          cache-dependency-path: dyad/package-lock.json
+      - run: npm install -g npm@11.8.0
+      - name: npm ci
+        working-directory: dyad
+        run: bash scripts/npm-ci-retry.sh
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Fake LLM server
+        working-directory: dyad/testing/fake-llm-server
+        run: npm install && npm run build
+      - name: Build Dyad (E2E test build)
+        working-directory: dyad
+        env: { NODE_OPTIONS: '--max-old-space-size=4096' }
+        run: npm run pre:e2e
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with: { version: 10.33.2 }
+      - name: Scenarios
+        shell: pwsh
+        env:
+          SFW_GITHUB_TOKEN: ${{ github.token }}
+        run: ./repro/kits/dyad/e2e/run-scenarios.ps1 -Dyad "$PWD/dyad" -Out "$PWD/out" -Kit "$PWD/repro/kits/dyad" -Variant ${{ matrix.variant }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dyad-e2e-${{ matrix.variant }}
+          path: |
+            out
+            dyad/test-results
