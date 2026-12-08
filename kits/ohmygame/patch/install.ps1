@@ -56,6 +56,9 @@ function Stop-Engine {
   # What it says on stderr isn't an error here (Windows PowerShell would stop on it).
   $ErrorActionPreference = "Continue"
   if (Test-Path $omg) { & $omg stop --no-start 2>&1 | Out-Null }
+  # It exits 3 when no engine is running. That is fine here, and with no exit at the end that code would be the
+  # script's, and under irm | iex it would stay in the person's session.
+  $global:LASTEXITCODE = 0
 }
 
 # The user's own PATH (not the machine's), as stored, without expanding what it holds.

@@ -1,5 +1,5 @@
 --- install.orig.ps1	2026-12-08 15:26:32.611732562 +0000
-+++ install.ps1	2026-12-08 15:27:06.892176438 +0000
++++ install.ps1	2026-12-08 19:30:50.774268148 +0000
 @@ -14,29 +14,33 @@
  # OMG_KEEP_PATH     set to leave your PATH as it is (the tests do)
  # OMG_START_MENU    instead of your Start menu's Programs folder, for the desktop app's shortcut
@@ -40,7 +40,17 @@
        Fetch $name $target
      }
    } elseif (Test-Path (Join-Path $Download $name)) {
-@@ -62,14 +66,14 @@
+@@ -52,6 +56,9 @@
+   # What it says on stderr isn't an error here (Windows PowerShell would stop on it).
+   $ErrorActionPreference = "Continue"
+   if (Test-Path $omg) { & $omg stop --no-start 2>&1 | Out-Null }
++  # It exits 3 when no engine is running. That is fine here, and with no exit at the end that code would be the
++  # script's, and under irm | iex it would stay in the person's session.
++  $global:LASTEXITCODE = 0
+ }
+ 
+ # The user's own PATH (not the machine's), as stored, without expanding what it holds.
+@@ -62,14 +69,14 @@
  function Get-ShortcutTarget { if (Test-Path $Shortcut) { (New-Object -ComObject WScript.Shell).CreateShortcut($Shortcut).TargetPath } }
  
  if ($Uninstall) {
@@ -57,7 +67,7 @@
  }
  
  $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
-@@ -86,7 +90,11 @@
+@@ -86,7 +93,11 @@
    $stream = [IO.File]::OpenRead($archive)
    try { $actual = -join ([Security.Cryptography.SHA256]::Create().ComputeHash($stream) | ForEach-Object { $_.ToString("x2") }) } finally { $stream.Dispose() }
    if ($actual -ne $expected) { Fail "The download is damaged (its SHA-256 doesn't match). Nothing was changed." }
@@ -70,7 +80,7 @@
    if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $work "$name\bin\omg.exe"))) { Fail "The download has no bin\omg.exe. Nothing was changed." }
  
    Stop-Engine
-@@ -117,3 +125,4 @@
+@@ -117,3 +128,4 @@
  } finally {
    Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
  }
