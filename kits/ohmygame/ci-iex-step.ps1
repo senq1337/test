@@ -11,5 +11,7 @@ if ($ErrorActionPreference -ne "Continue" -or (Get-Command Fail -ErrorAction Sil
 # Single quotes inside: Windows PowerShell drops the double quotes in an argument to a program it starts.
 $out = powershell -NoProfile -Command '$env:OMG_DOWNLOAD_URL = ''C:\nowhere''; try { Get-Content -Raw .\install.ps1 | Invoke-Expression } catch { ''failed: '' + $_ }; ''still open'''
 if (($out -join "`n") -notmatch "(?s)failed: .*still open") { throw "a failed install closed the PowerShell it ran in: $out" }
+# That PowerShell's exit code is the failed install's, meant; Actions would read it as this step's.
+$global:LASTEXITCODE = 0
 & ([scriptblock]::Create((Get-Content -Raw .\install.ps1))) -Uninstall
 if (Test-Path $env:OMG_INSTALL_DIR) { throw "install.ps1 -Uninstall left $env:OMG_INSTALL_DIR" }

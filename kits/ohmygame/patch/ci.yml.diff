@@ -1,6 +1,6 @@
 --- ci.orig.yml	2026-12-08 15:27:30.479736001 +0000
-+++ ci.yml	2026-12-08 19:10:09.295443284 +0000
-@@ -160,6 +160,29 @@
++++ ci.yml	2026-12-08 19:22:05.737230487 +0000
+@@ -160,6 +160,31 @@
            if ($LASTEXITCODE) { exit $LASTEXITCODE }
            & ([scriptblock]::Create((Get-Content -Raw .\install.ps1))) -Uninstall
            if (Test-Path $env:OMG_INSTALL_DIR) { throw "install.ps1 -Uninstall left $env:OMG_INSTALL_DIR" }
@@ -25,6 +25,8 @@
 +          # Single quotes inside: Windows PowerShell drops the double quotes in an argument to a program it starts.
 +          $out = powershell -NoProfile -Command '$env:OMG_DOWNLOAD_URL = ''C:\nowhere''; try { Get-Content -Raw .\install.ps1 | Invoke-Expression } catch { ''failed: '' + $_ }; ''still open'''
 +          if (($out -join "`n") -notmatch "(?s)failed: .*still open") { throw "a failed install closed the PowerShell it ran in: $out" }
++          # That PowerShell's exit code is the failed install's, meant; Actions would read it as this step's.
++          $global:LASTEXITCODE = 0
 +          & ([scriptblock]::Create((Get-Content -Raw .\install.ps1))) -Uninstall
 +          if (Test-Path $env:OMG_INSTALL_DIR) { throw "install.ps1 -Uninstall left $env:OMG_INSTALL_DIR" }
        - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
