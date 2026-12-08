@@ -8,7 +8,7 @@ on:
         description: JSON list of variants
         default: '["orig","patched"]'
       only:
-        description: 'all | A (proxy) | B (#3513 preview)'
+        description: 'all | A (proxy) | A3 (env-proxy workaround) | B (#3513 preview)'
         default: all
   push:
     paths: ['kits/dyad/**', '.github/workflows/dyad-e2e.yml']

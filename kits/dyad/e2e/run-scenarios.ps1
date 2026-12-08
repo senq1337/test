@@ -85,6 +85,10 @@ if ($Only -in 'all','A') {
   Run-Scenario 'A1-dead-proxy' '127.0.0.1:9'    @{} $false
   Run-Scenario 'A2-logger'     '127.0.0.1:8899' @{} $false
 }
+if ($Only -in 'all','A3') {
+  # workaround check: no system proxy, but HTTPS_PROXY + NODE_USE_ENV_PROXY=1 in Dyad's environment
+  Run-Scenario 'A3-env-proxy' '' @{ HTTPS_PROXY = 'http://127.0.0.1:8899'; HTTP_PROXY = 'http://127.0.0.1:8899'; NODE_USE_ENV_PROXY = '1'; NO_PROXY = 'localhost,127.0.0.1' } $false
+}
 if ($Variant -eq 'orig' -and $Only -in 'all','B') {
   Run-Scenario 'B0-preview-control'  '' @{}     $true
   Run-Scenario 'B1-preview-cyrillic' '' $cyrEnv $true
