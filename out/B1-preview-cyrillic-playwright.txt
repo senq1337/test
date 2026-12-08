@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] e2e-tests\proxy_repro.spec.ts:15:5 › proxy repro scenario
+[1A[2Ke2e-tests\proxy_repro.spec.ts:15:5 › proxy repro scenario
+electronApp launched!
+
+[1A[2KWindow opened: index.html
+
+[1A[2K🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+[1A[2KRunning in mode: production
+
+[1A[2KRunning app (will start if not already running) 1
+
+[1A[2KThe Content-Security-Policy directive 'frame-ancestors' does not support the source expression 'http://[::1]:*'
+
+[1A[2Kdyad-shim.js loaded via proxy v0.6.0
+
+[1A[2KDocument loading, waiting for DOMContentLoaded to set up observer.
+
+[1A[2K[cleanup:start] Killing dyad.exe
+
+
+
+[1A[2Ktaskkill: 275.111ms
+
+[1A[2K[cleanup:end] Killed dyad.exe
+
+[1A[2KElectron app closed listener:
+
+[1A[2K  1 passed (46.1s)
+[1A[2K

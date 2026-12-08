@@ -1,0 +1,47 @@
+SS
+swift-squirrel-slide
+SS
+swift-squirrel-slide
+New Chat
+CPU
+RAM
+Toggle Menu
+Apps
+Settings
+Library
+Templates
+Plugins
+Help
+New Chat
+Version 1
+
+hi
+
+file1.txt
+file1.txt
+Edit
+
+More EOM
+
+test-model
+less than a minute ago
+Undo
+Retry
+
+Get notified about chat events.
+
+Enable
+
+
+
+
+Ask Dyad to build...
+Build
+test-model
+Pro
+Preview
+Code
+Publish
+Configure
+System Messages
+[LOG] [Dyad] Service Worker update found
