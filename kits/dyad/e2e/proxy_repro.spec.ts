@@ -58,14 +58,23 @@ test("proxy repro scenario", async ({ po }) => {
       .screenshot({ path: path.join(outDir, "99-fatal.png") })
       .catch(() => {});
   } finally {
-    // Dyad's own logs live in the temp user-data dir, which the fixture deletes after the test
-    const logs = path.join(po.userDataDir, "logs");
-    if (fs.existsSync(logs)) {
-      fs.cpSync(logs, path.join(outDir, "dyad-logs"), { recursive: true });
-    }
     fs.writeFileSync(
       path.join(outDir, "result.json"),
       JSON.stringify(result, null, 2),
     );
+    // Dyad's own logs live in the temp user-data dir, which the fixture deletes after the test.
+    // Copied file by file on purpose: fs.cpSync (C++ in Node 24) killed the worker with
+    // 0xC0000409 when this path contained Cyrillic, so the harness avoids it.
+    const logs = path.join(po.userDataDir, "logs");
+    try {
+      if (fs.existsSync(logs)) {
+        fs.mkdirSync(path.join(outDir, "dyad-logs"), { recursive: true });
+        for (const name of fs.readdirSync(logs)) {
+          fs.copyFileSync(path.join(logs, name), path.join(outDir, "dyad-logs", name));
+        }
+      }
+    } catch (error) {
+      fs.writeFileSync(path.join(outDir, "log-copy-error.txt"), String(error));
+    }
   }
 });

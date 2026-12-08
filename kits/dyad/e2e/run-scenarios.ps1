@@ -4,7 +4,8 @@ param(
   [Parameter(Mandatory)][string]$Dyad,
   [Parameter(Mandatory)][string]$Out,
   [Parameter(Mandatory)][string]$Kit,
-  [string]$Variant = 'orig'
+  [string]$Variant = 'orig',
+  [string]$Only = 'all'
 )
 $ErrorActionPreference = 'Continue'
 New-Item -ItemType Directory -Force $Out | Out-Null
@@ -79,10 +80,12 @@ function Run-Scenario([string]$name, [string]$proxy, [hashtable]$envs, [bool]$wa
 $cyr = 'C:\Users\Тест Юзер'
 $cyrEnv = @{ USERPROFILE = $cyr; TEMP = "$cyr\AppData\Local\Temp"; TMP = "$cyr\AppData\Local\Temp"; LOCALAPPDATA = "$cyr\AppData\Local"; APPDATA = "$cyr\AppData\Roaming" }
 
-Run-Scenario 'A0-no-proxy'   ''               @{} $false
-Run-Scenario 'A1-dead-proxy' '127.0.0.1:9'    @{} $false
-Run-Scenario 'A2-logger'     '127.0.0.1:8899' @{} $false
-if ($Variant -eq 'orig') {
+if ($Only -in 'all','A') {
+  Run-Scenario 'A0-no-proxy'   ''               @{} $false
+  Run-Scenario 'A1-dead-proxy' '127.0.0.1:9'    @{} $false
+  Run-Scenario 'A2-logger'     '127.0.0.1:8899' @{} $false
+}
+if ($Variant -eq 'orig' -and $Only -in 'all','B') {
   Run-Scenario 'B0-preview-control'  '' @{}     $true
   Run-Scenario 'B1-preview-cyrillic' '' $cyrEnv $true
 }

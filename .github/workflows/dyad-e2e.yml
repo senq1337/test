@@ -3,6 +3,13 @@
 name: dyad-e2e
 on:
   workflow_dispatch:
+    inputs:
+      variants:
+        description: JSON list of variants
+        default: '["orig","patched"]'
+      only:
+        description: 'all | A (proxy) | B (#3513 preview)'
+        default: all
   push:
     paths: ['kits/dyad/**', '.github/workflows/dyad-e2e.yml']
 permissions:
@@ -12,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [orig, patched]
+        variant: ${{ fromJSON(inputs.variants || '["orig","patched"]') }}
     runs-on: windows-2022   # same image Dyad's own CI uses for Windows e2e
     timeout-minutes: 120
     defaults:
@@ -59,7 +66,7 @@ jobs:
         shell: pwsh
         env:
           SFW_GITHUB_TOKEN: ${{ github.token }}
-        run: ./repro/kits/dyad/e2e/run-scenarios.ps1 -Dyad "$PWD/dyad" -Out "$PWD/out" -Kit "$PWD/repro/kits/dyad" -Variant ${{ matrix.variant }}
+        run: ./repro/kits/dyad/e2e/run-scenarios.ps1 -Dyad "$PWD/dyad" -Out "$PWD/out" -Kit "$PWD/repro/kits/dyad" -Variant ${{ matrix.variant }} -Only ${{ inputs.only || 'all' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
