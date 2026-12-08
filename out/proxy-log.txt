@@ -1,0 +1,5 @@
+18:17:49 proxy logger listening on 127.0.0.1:8899. Keep this window open.
+18:18:51 CONNECT cdn.jsdelivr.net:443
+18:18:51 CONNECT us-assets.i.posthog.com:443
+18:18:51 CONNECT us-assets.i.posthog.com:443
+18:18:51 CONNECT us.i.posthog.com:443

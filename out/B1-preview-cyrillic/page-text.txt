@@ -1,0 +1,47 @@
+SA
+silent-alpaca-nudge
+SA
+silent-alpaca-nudge
+New Chat
+CPU
+RAM
+Toggle Menu
+Apps
+Settings
+Library
+Templates
+Plugins
+Help
+New Chat
+Version 1
+
+hi
+
+file1.txt
+file1.txt
+Edit
+
+More EOM
+
+test-model
+less than a minute ago
+Undo
+Retry
+
+Get notified about chat events.
+
+Enable
+
+
+
+
+Ask Dyad to build...
+Build
+test-model
+Pro
+Preview
+Code
+Publish
+Configure
+System Messages
+[dyad-proxy-server]started=[http://localhost:33101] original=[http://localhost:32101/] mode=[host]

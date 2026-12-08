@@ -1,0 +1,8 @@
+{
+  "base": "http://172.26.80.1:3600/v1",
+  "tmp": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp",
+  "userDataDir": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dyad-e2e-tests-worker-0-1796753951554",
+  "sendPrompt": "completed",
+  "preview": "visible",
+  "errorLike": true
+}

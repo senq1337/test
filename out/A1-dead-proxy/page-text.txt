@@ -1,0 +1,69 @@
+FS
+floating-sloth-run
+FS
+floating-sloth-run
+New Chat
+CPU
+RAM
+Toggle Menu
+Apps
+Settings
+Library
+Templates
+Plugins
+Help
+New Chat
+Version 1
+
+hi
+
+file1.txt
+file1.txt
+Edit
+
+More EOM
+
+test-model
+less than a minute ago
+Undo
+Retry
+
+Get notified about chat events.
+
+Enable
+
+
+
+
+Ask Dyad to build...
+Build
+test-model
+Pro
+Preview
+Code
+Publish
+Configure
+Preparing preview
+·
+.../dyad-apps/floating-sloth-run | Progress: resolved 376, reused 31, downloaded 27, added 2
+18:18:36
+INFO
+Connecting to app...
+18:18:37
+INFO
+.../dyad-apps/floating-sloth-run         | Progress: resolved 1, reused 0, downloaded 0, added 0
+
+18:18:38
+INFO
+.../dyad-apps/floating-sloth-run         | +376 ++++++++++++++++++++++++++++++++
+
+18:18:38
+INFO
+.../dyad-apps/floating-sloth-run         | Progress: resolved 376, reused 31, downloaded 6, added 0
+
+18:18:39
+INFO
+.../dyad-apps/floating-sloth-run         | Progress: resolved 376, reused 31, downloaded 27, added 2
+
+System Messages
+.../dyad-apps/floating-sloth-run | Progress: resolved 376, reused 31, downloaded 27, added 2
