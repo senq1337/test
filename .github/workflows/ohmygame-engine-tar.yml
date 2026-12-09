@@ -1,5 +1,5 @@
 # The engine's tar calls (update, plugin install/publish, Skill install) on Windows, in a folder named outside the
-# ANSI code page. fixed = the fix branch; before = the same test with the engine sources of its base (upstream dev).
+# ANSI code page. fixed = the fix branch; before = the same tests with the engine call sites of its base (upstream dev).
 name: ohmygame-engine-tar
 on:
   workflow_dispatch:
@@ -18,11 +18,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-        with: { repository: senq1337/ohmygame, ref: fix/engine-tar-non-ascii, fetch-depth: 2 }
+        with: { repository: senq1337/ohmygame, ref: fix/engine-tar-non-ascii, fetch-depth: 3 }
       - name: Engine sources of the base
         if: matrix.variant == 'before'
         shell: bash
-        run: git checkout HEAD~1 -- packages/engine/src && git status --short
+        run: git checkout HEAD~2 -- packages/engine/src && git checkout HEAD -- packages/engine/src/core/process.ts && git status --short
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - name: ANSI code page of this runner
