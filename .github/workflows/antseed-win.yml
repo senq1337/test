@@ -1,0 +1,49 @@
+# Antseed connected-apps + desktop main tests on Windows for the two PR branches, with upstream main as the baseline
+# (Antseed's own CI runs on Ubuntu only). Logs are read with `gh run view --log`.
+name: antseed-win
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/antseed-win.yml']
+permissions:
+  contents: read
+jobs:
+  suite:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: upstream-main, repo: Antseed/antseed, ref: main }
+          - { name: pr-2001, repo: senq1337/antseed, ref: fix/app-configs-announced-model-caps }
+          - { name: pr-2021, repo: senq1337/antseed, ref: fix/connected-apps-models-unloaded }
+    name: ${{ matrix.name }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with: { repository: '${{ matrix.repo }}', ref: '${{ matrix.ref }}', fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24.21.0' }
+      - run: npm i -g pnpm@9.15.4
+      - name: Install
+        run: pnpm install --frozen-lockfile --filter "@antseed/connected-apps..." --filter "@antseed/desktop..."
+      - name: Build the desktop's workspace dependencies
+        run: pnpm --filter "@antseed/desktop^..." run build
+      - name: connected-apps tests
+        continue-on-error: true
+        run: pnpm --filter @antseed/connected-apps test 2>&1 | tee ../ca.log; exit ${PIPESTATUS[0]}
+      - name: desktop main tests
+        continue-on-error: true
+        working-directory: apps/desktop
+        run: |
+          pnpm run build:main
+          node --test $(find dist/main -name '*.test.js') 2>&1 | tee ../../../desktop.log; exit ${PIPESTATUS[0]}
+      - name: Summary
+        run: |
+          for f in ../ca.log ../desktop.log; do
+            echo "== $f"; grep -E "^(ℹ|#) (tests|pass|fail|skipped)" "$f" || true
+            grep -E "^✖|^not ok" "$f" | sort -u | head -40 || true
+          done
