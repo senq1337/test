@@ -1,0 +1,37 @@
+# The engine's tar calls (update, plugin install/publish, Skill install) on Windows, in a folder named outside the
+# ANSI code page. fixed = the fix branch; before = the same test with the engine sources of its base (upstream dev).
+name: ohmygame-engine-tar
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ohmygame-engine-tar.yml']
+permissions:
+  contents: read
+jobs:
+  tar:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [fixed, before]
+    name: ${{ matrix.variant }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: { repository: senq1337/ohmygame, ref: fix/engine-tar-non-ascii, fetch-depth: 2 }
+      - name: Engine sources of the base
+        if: matrix.variant == 'before'
+        shell: bash
+        run: git checkout HEAD~1 -- packages/engine/src && git status --short
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: ANSI code page of this runner
+        shell: pwsh
+        run: Get-ItemPropertyValue HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage ACP
+      - name: Archive round trip test
+        shell: bash
+        run: bunx vitest run test/plugins.test.ts -t "ANSI code page"
+      - name: Whole plugins, skills and update suites
+        if: matrix.variant == 'fixed'
+        shell: bash
+        run: bunx vitest run test/plugins.test.ts test/skills.test.ts test/update.test.ts
