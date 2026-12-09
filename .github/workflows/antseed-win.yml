@@ -16,6 +16,7 @@ jobs:
           - { name: upstream-main, repo: Antseed/antseed, ref: main }
           - { name: pr-2001, repo: senq1337/antseed, ref: fix/app-configs-announced-model-caps }
           - { name: pr-2021, repo: senq1337/antseed, ref: fix/connected-apps-models-unloaded }
+          - { name: windows-tests, repo: senq1337/antseed, ref: test/windows-portable-tests }
     name: ${{ matrix.name }}
     runs-on: windows-latest
     timeout-minutes: 60
